@@ -1,0 +1,63 @@
+@model GuestBook.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📝 Регистрация нового пользователя</h4>
+            </div>
+            <div class="card-body">
+                <form asp-controller="Account" asp-action="Register" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control" placeholder="Введите логин" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                        <small class="form-text text-muted">Логин может содержать только латинские буквы, цифры и символ подчеркивания</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control" placeholder="Введите пароль" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                        <small class="form-text text-muted">
+                            Пароль должен содержать:
+                            <ul class="mb-0">
+                                <li>Минимум 6 символов</li>
+                                <li>Заглавную букву (A-Z)</li>
+                                <li>Строчную букву (a-z)</li>
+                                <li>Цифру (0-9)</li>
+                                <li>Спецсимвол (@@$!%*?&#)</li>
+                            </ul>
+                        </small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="PasswordConfirm" class="form-label"></label>
+                        <input asp-for="PasswordConfirm" class="form-control" placeholder="Повторите пароль" />
+                        <span asp-validation-for="PasswordConfirm" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">✅ Зарегистрироваться</button>
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary">🔐 Уже есть аккаунт? Войти</a>
+                    </div>
+
+                    @Html.AntiForgeryToken()
+                </form>
+            </div>
+            <div class="card-footer text-center text-muted">
+                <small>После регистрации вы сможете оставлять сообщения в гостевой книге</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

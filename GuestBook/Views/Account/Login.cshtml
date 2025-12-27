@@ -1,0 +1,47 @@
+@model GuestBook.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Вход в систему";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🔐 Вход в систему</h4>
+            </div>
+            <div class="card-body">
+                <form asp-controller="Account" asp-action="Login" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control" placeholder="Введите логин" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control" placeholder="Введите пароль" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">✅ Войти</button>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-secondary">📝 Регистрация</a>
+                        <a asp-controller="Account" asp-action="LoginAsGuest" class="btn btn-outline-info">👁️ Войти как гость</a>
+                    </div>
+
+                    @Html.AntiForgeryToken()
+                </form>
+            </div>
+            <div class="card-footer text-center text-muted">
+                <small>Нет аккаунта? <a asp-controller="Account" asp-action="Register">Зарегистрируйтесь</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
